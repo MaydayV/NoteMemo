@@ -10,11 +10,6 @@ const nextConfig = {
     // !! WARN !!
     ignoreBuildErrors: true,
   },
-  eslint: {
-    // Warning: This allows production builds to successfully complete even if
-    // your project has ESLint errors.
-    ignoreDuringBuilds: true,
-  },
   webpack: (config, { isServer }) => {
     if (!isServer) {
       // 在客户端打包时提供这些Node.js核心模块的polyfill
