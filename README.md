@@ -142,7 +142,7 @@ NoteMemo 实现了基于时间戳的数据同步冲突解决机制，确保多�
 - **样式**: Tailwind CSS
 - **构建工具**: Turbopack
 - **部署**: Vercel
-- **PWA**: next-pwa
+- **PWA**: @ducanh2912/next-pwa
 - **数据库**: MongoDB Atlas
 
 ## 项目结构

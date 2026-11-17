@@ -1,5 +1,5 @@
 /** @type {import('next').NextConfig} */
-const withPWA = require('next-pwa');
+const withPWA = require('@ducanh2912/next-pwa').default;
 
 const nextConfig = {
   reactStrictMode: true,
@@ -9,11 +9,6 @@ const nextConfig = {
     // your project has type errors.
     // !! WARN !!
     ignoreBuildErrors: true,
-  },
-  eslint: {
-    // Warning: This allows production builds to successfully complete even if
-    // your project has ESLint errors.
-    ignoreDuringBuilds: true,
   },
   webpack: (config, { isServer }) => {
     if (!isServer) {
@@ -43,11 +38,12 @@ const nextConfig = {
 module.exports = withPWA({
   dest: 'public',
   register: true,
-  skipWaiting: true,
   // 添加更多PWA配置
   disable: process.env.NODE_ENV === 'development',
   // 缓存策略配置
-  runtimeCaching: [
+  workboxOptions: {
+    skipWaiting: true,
+    runtimeCaching: [
     {
       urlPattern: /^https:\/\/fonts\.(?:googleapis|gstatic)\.com\/.*/i,
       handler: 'CacheFirst',
@@ -150,5 +146,6 @@ module.exports = withPWA({
         networkTimeoutSeconds: 10,
       },
     },
-  ],
+    ],
+  },
 })(nextConfig); 
